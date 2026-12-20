@@ -1,5 +1,7 @@
 
 <?php
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -17,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $full_name = trim($_POST['full_name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
+    $rule = trim($_POST['role'] ?? '');
 
     // Validate CSRF token
     if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
@@ -63,9 +66,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 PASSWORD_DEFAULT
             );
 
-            // Set default role
-            $role = 'Student';
-
             // Insert new user
             $stmt = $conn->prepare(
                 'INSERT INTO users (full_name, email, password, `rule`, created_at)
@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $full_name,
                 $email,
                 $hashed_password,
-                $role
+                $rule
             );
 
            if ($stmt->execute()) {
@@ -85,11 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_id'] = $conn->insert_id;
                 $_SESSION['full_name'] = $full_name;
                 $_SESSION['email'] = $email;
-                $_SESSION['role'] = $role;
+                $_SESSION['rule'] = $rule;
 
                 $_SESSION['csrf'] = bin2hex(random_bytes(32));
 
-                header('Location: /eLibrary-UME/Public/index.php');
+                header('Location: /eLibrary-UME/Public/librarain/dashboard.php');
                 exit;
 
 

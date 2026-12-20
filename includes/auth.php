@@ -18,20 +18,20 @@
             exit;
         }
     }
-    function hasRole($roles){
+    function hasRule($rules){
         if(!isLoggedIn()){
             return false;
         }
-        if(!is_array($roles)){
-            $roles = [$roles];
+        if(!is_array($rules)){
+            $rules = [$rules];
         }
-        return in_array($_SESSION['roles'] ?? ' ' , $roles, true);
+        return in_array($_SESSION['rule'] ?? '' , $rules, true);
     }
 
-    function requireRole($roles){
+    function requireRule($rules){
         requireLogin();
 
-        if(!hasRole($roles)){
+        if(!hasRule($rules)){
             header('Location: /eLibrary-UME/index.php');
             exit;
         }
@@ -42,9 +42,9 @@
         }
         return [
             'id' => $_SESSION['user_id'],
-            'full_name' => $_SESSION['fullname'] ?? '',
+            'full_name' => $_SESSION['full_name'] ?? '',
             'email' => $_SESSION['email'] ?? '',
-            'role' => $_SESSION['role'] ?? ''
+            'rule' => $_SESSION['rule'] ?? ''
         ];
     }
     function logoutUser(){
@@ -65,20 +65,22 @@
         }
         session_destroy();
     }
-    function redirectByRole(){
+    function redirectByRule(){
         if(!isLoggedIn()){
-            header('Location: /eLibrary/Public/login.php');
+            // header('Location: /eLibrary/Public/login.php');
+            header('Location: /eLibrary-UME/Public/login.php');
             exit;
         }
-        $role = $_SESSION['role' ?? ''];
+        $rule = $_SESSION['rule'] ?? '';
 
-        switch($role){
+        switch($rule){
             case 'Admin' :
-                header('Loaction: /eLibrary-UME/Public/admin/dashboard.php');
+                header('Location: /eLibrary-UME/Public/admin/dashboard.php');
                 break;
             
-            case 'Librarain' :
-                header('Location: /eLibrary-UME/Public/librarain/dashboard.php');
+            case 'Librarian':
+                // header('Location: /eLibrary-UME/Public/librarain/dashboard.php');
+                header('Location: /eLibrary-UME/Public/librarian/dashboard.php');
                 break;
             
             case 'Student' :

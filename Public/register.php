@@ -10,14 +10,6 @@ requireGuest();
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<?php
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
-
-require_once __DIR__ . '/../backend/regist.php';
-require_once __DIR__ . '/../includes/header.php';
-?>
-
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
@@ -87,7 +79,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?php endif; ?>
 
 
-            <form action="/eLibrary-UME/backend/regist.php" method="post" class="mt-8 space-y-5">
+            <form action="../backend/regist.php" method="post" class="mt-8 space-y-5">
                 <input type="hidden" name="csrf"
        value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?? '' ?>">
@@ -132,6 +124,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <button type="submit"
                     class="w-full rounded-xl border border-white/20 bg-amber-950/30 py-3.5 font-semibold text-white shadow-lg transition duration-300 hover:bg-amber-950/50 focus:outline-none focus:ring-2 focus:ring-amber-200">
                     Register
+                </button>
             </form>
 
         </div>
